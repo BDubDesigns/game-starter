@@ -45,6 +45,11 @@ rules the code follows. Design, decisions, history and progress live in **Notion
 - **Keep Notion up to date as you go**, in the same session as the change: what changed and an
   italic _Why_, on the milestone page; update Progress & Current State when status changes; raw
   ideas go to the Idea Inbox, unresolved questions to Open Questions.
+- **Lessons outlive games** (Brandon's rule). A game may be short-lived; what it teaches must not
+  be. When a bug, playtest or mistake teaches something another project could use, save it where
+  it outlives this repo, in the same session: testing and CI lessons in Notion's Testing playbook
+  (QC Failed), reusable code in qc-kit, workflow rules in game-starter's AGENTS.md. No project is a
+  waste if its lessons are kept.
 - **Be honest, don't fold.** If an idea isn't the best fix, say so, explain why and recommend the
   better option; then do what the owner decides. Briefly explain the game dev reasoning behind a
   call when it helps.
