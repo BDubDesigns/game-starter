@@ -33,7 +33,12 @@ export default defineConfig({
         },
       }),
   },
-  projects: [{ name: 'mobile-chromium', use: { ...devices['Pixel 7'] } }],
+  // A Pixel 7's screen, drawn at 1x: CI draws 3D in software, and at the phone's own 2.6x every
+  // frame is several times the pixels, so every step that waits for a frame crawls (Unicorn Ranch,
+  // Dec 7: its suite took 1.6 min at 2x and 56 s at 1x, after a test timed out on CI). Keep one
+  // test at the phone's own resolution: test.use({ deviceScaleFactor: devices['Pixel 7']
+  // .deviceScaleFactor }).
+  projects: [{ name: 'mobile-chromium', use: { ...devices['Pixel 7'], deviceScaleFactor: 1 } }],
   webServer: {
     command: `npm run build && npm run preview -- --port ${String(port)} --strictPort`,
     port,
