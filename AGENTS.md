@@ -30,6 +30,11 @@ rules the code follows. Design, decisions, history and progress live in **Notion
 - **One slice at a time.** Summarize the plan and ask questions before coding. Small PRs.
 - **Branch + PR for every change.** Never push to `main`. Merge only when the owner says so, except
   for simple changes (below).
+- **Once the game has a solid foundation, `main` requires CI to pass before anything merges**
+  (branch protection: `check` and every `e2e (N)` shard; add each new shard). It's the standing
+  default (Brandon, Dec 2026): propose turning it on when the first real features land with CI
+  green. Without it, `gh pr merge --auto` on a repo with auto-merge switched off is a plain merge,
+  mid-CI (Unicorn Ranch PR #17). Wait for CI, then merge; never with `--admin`.
 - **Simple changes merge without waiting** once CI passes and you've checked the preview yourself,
   with a screenshot of the change on a phone-sized viewport. Simple means something you can judge
   from a screenshot or a clear rule, with nothing to feel-test: a label, a confirm card, a bug fix
