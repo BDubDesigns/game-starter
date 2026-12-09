@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 4173;
+// PW_PORT gives a run its own port, so runs from different worktrees never share a server.
+const port = Number(process.env.PW_PORT ?? 4173);
 const origin = `http://localhost:${String(port)}`;
 
 export default defineConfig({
