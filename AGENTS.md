@@ -53,8 +53,33 @@ rules the code follows. Design, decisions, history and progress live in **Notion
 - **Lessons outlive games** (Brandon's rule). A game may be short-lived; what it teaches must not
   be. When a bug, playtest or mistake teaches something another project could use, save it where
   it outlives this repo, in the same session: testing and CI lessons in Notion's Testing playbook
-  (QC Failed), reusable code in qc-kit, workflow rules in game-starter's AGENTS.md. No project is a
-  waste if its lessons are kept.
+  (QC Failed), design and game-feel lessons in its Design & feel playbook, reusable code in qc-kit,
+  workflow rules in game-starter's AGENTS.md. No project is a waste if its lessons are kept.
+
+### Several agents at once, with the owner away
+
+The owner often starts and steers work from a phone, away from the laptop the agents run on.
+
+- **Never use a tool that waits for the owner to approve a prompt in the desktop app**, like
+  Claude Code's preview server (`preview_start`) or its in-app browser. The prompt doesn't reach
+  the phone, so the session sits "running" for an hour and changes nothing. Start a dev server
+  from the shell (`npx vite --port <own port> --strictPort`, in the background) and take
+  screenshots with Playwright. _Why (Unicorn Ranch, Dec 10): a builder waited about 50 minutes on
+  an approval Brandon couldn't see._ If a session looks busy but hasn't changed a file in a long
+  while, look for a stuck prompt first.
+- **Push to your branch at each milestone**, not only at the end. A WIP commit is fine. Then a
+  fresh or cloud session can carry on from GitHub if the laptop session stops.
+- **Keep one "resume here" note current** at the top of the status page in Notion: what's merged,
+  what's open (with its branch), what's next, and what not to start without the owner. A new
+  session should need only that note and this file.
+- **Work that depends on itself goes to one agent, stacked.** When two queue items each need the
+  other (a wedding makes a foal; a foal's rules shape the wedding), one agent builds the first and
+  branches the second from it. Two agents would each guess at the other's code.
+- **Before merging the first of two parallel PRs, trial-merge them** in a scratch worktree to see
+  which files clash. Merge the one the owner OKs first; the agent that wrote the second merges main
+  in and resolves the clash, since it knows its own code.
+- **The app may refuse to start a session from a turn that a CI result or another session
+  started.** Ask the owner for a one-word go instead of waiting.
 - **Be honest, don't fold.** If an idea isn't the best fix, say so, explain why and recommend the
   better option; then do what the owner decides. Briefly explain the game dev reasoning behind a
   call when it helps.
