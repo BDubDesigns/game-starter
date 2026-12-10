@@ -55,6 +55,9 @@ rules the code follows. Design, decisions, history and progress live in **Notion
   it outlives this repo, in the same session: testing and CI lessons in Notion's Testing playbook
   (QC Failed), design and game-feel lessons in its Design & feel playbook, reusable code in qc-kit,
   workflow rules in game-starter's AGENTS.md. No project is a waste if its lessons are kept.
+- **Be honest, don't fold.** If an idea isn't the best fix, say so, explain why and recommend the
+  better option; then do what the owner decides. Briefly explain the game dev reasoning behind a
+  call when it helps.
 
 ### Several agents at once, with the owner away
 
@@ -63,8 +66,8 @@ The owner often starts and steers work from a phone, away from the laptop the ag
 - **Never use a tool that waits for the owner to approve a prompt in the desktop app**, like
   Claude Code's preview server (`preview_start`) or its in-app browser. The prompt doesn't reach
   the phone, so the session sits "running" for an hour and changes nothing. Start a dev server
-  from the shell (`npx vite --port <own port> --strictPort`, in the background) and take
-  screenshots with Playwright. _Why (Unicorn Ranch, Dec 10): a builder waited about 50 minutes on
+  from the shell (`npx vite` on its own port, in the background) and take screenshots with
+  Playwright. _Why (Unicorn Ranch, Dec 10): a builder waited about 50 minutes on
   an approval Brandon couldn't see._ If a session looks busy but hasn't changed a file in a long
   while, look for a stuck prompt first.
 - **Push to your branch at each milestone**, not only at the end. A WIP commit is fine. Then a
@@ -80,9 +83,6 @@ The owner often starts and steers work from a phone, away from the laptop the ag
   in and resolves the clash, since it knows its own code.
 - **The app may refuse to start a session from a turn that a CI result or another session
   started.** Ask the owner for a one-word go instead of waiting.
-- **Be honest, don't fold.** If an idea isn't the best fix, say so, explain why and recommend the
-  better option; then do what the owner decides. Briefly explain the game dev reasoning behind a
-  call when it helps.
 
 ## Engineering rules
 
