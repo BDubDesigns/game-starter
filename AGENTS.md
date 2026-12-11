@@ -31,7 +31,7 @@ rules the code follows. Design, decisions, history and progress live in **Notion
 - **Branch + PR for every change.** Never push to `main`. Merge only when the owner says so, except
   for simple changes (below).
 - **Once the game has a solid foundation, `main` requires CI to pass before anything merges**
-  (branch protection: `check` and every `e2e (N)` shard; add each new shard). It's the standing
+  (branch protection: `check` and `e2e-passed`, the gate over every e2e machine). It's the standing
   default (Brandon, Dec 2026): propose turning it on when the first real features land with CI
   green. Without it, `gh pr merge --auto` on a repo with auto-merge switched off is a plain merge,
   mid-CI (Unicorn Ranch PR #17). Wait for CI, then merge; never with `--admin`.
@@ -129,7 +129,8 @@ installs from its GitHub tag.
 
 CI runs all of these on every pull request and on main. The e2e tests run in software-rendered 3D
 on CI (no GPU), one browser per machine, split across machines by measured time with qc-kit's
-`e2e-shards`; add machines to the matrix in `ci.yml` once e2e takes about 5 minutes. Locally, e2e
+`e2e-shards`, on as many machines as the tests need (it plans the count from their times: about 4
+minutes each, at most 8; `ci.yml`). Require `e2e-passed`, never the `e2e (N)` jobs. Locally, e2e
 draws 3D on the GPU (`playwright.config.ts`; `PW_SOFTWARE=1` turns it off), about 5× faster. Every
 test must pass both ways, so write them for both:
 

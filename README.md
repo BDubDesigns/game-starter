@@ -14,7 +14,9 @@ What's in it (a demo, not a game: a lit cube that spins):
 - **Tests**: Vitest unit tests, and a Playwright spec on a Pixel 7 viewport that waits for the
   page's `data-view="ready"` hook.
 - **CI** (GitHub Actions): typecheck, lint, format, unit tests, build, and e2e split across
-  machines by measured time with [qc-kit](https://github.com/BDubDesigns/qc-kit)'s `e2e-shards`.
+  machines by measured time with [qc-kit](https://github.com/BDubDesigns/qc-kit)'s `e2e-shards`,
+  on as many machines as the tests need (about 4 minutes each, at most 8). Branch protection
+  requires `check` and `e2e-passed`.
 - **`AGENTS.md`**: how we work and the rules the code follows, for agents and people alike.
 
 ## Use this template
