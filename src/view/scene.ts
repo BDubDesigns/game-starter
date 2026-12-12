@@ -48,6 +48,11 @@ export class DemoView {
     this.#camera.updateProjectionMatrix();
   }
 
+  /** The pixel ratio it draws at now (for the frame-rate log). */
+  get pixelRatio(): number {
+    return this.#renderer.getPixelRatio();
+  }
+
   render(state: GameState): void {
     this.#cube.rotation.set(state.angle * 0.5, state.angle, 0);
     this.#renderer.render(this.#scene, this.#camera);
