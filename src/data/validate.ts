@@ -1,3 +1,4 @@
+import { gestureProblems } from '@qcfailed/kit/debug-menu/gesture';
 import { z } from 'zod';
 import { gameDataShape, type GameData } from './schema';
 
@@ -19,6 +20,8 @@ function checkConsistency(data: GameData, ctx: z.RefinementCtx): void {
       `Camera at ${data.scene.cameraDistance} is inside the cube (corners reach ${reach.toFixed(2)})`,
     );
   }
+  // The grown-ups' menu: a corner pattern a child won't hit by accident.
+  for (const problem of gestureProblems(data.logs.gesture)) issue(['logs', 'gesture'], problem);
 }
 
 const gameDataSchema = gameDataShape.superRefine(checkConsistency);
