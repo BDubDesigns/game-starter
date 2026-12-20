@@ -64,6 +64,13 @@ rules the code follows. Design, decisions, history and progress live in **Notion
 - **Be honest, don't fold.** If an idea isn't the best fix, say so, explain why and recommend the
   better option; then do what the owner decides. Briefly explain the game dev reasoning behind a
   call when it helps.
+- **Prove / disprove** (core tenet, Brandon, Dec 2026). When the owner says "prove / disprove"
+  about a plan, theory, design, fix or name, lay out the strongest case for it, then the strongest
+  case against: look for its flaws and why it wouldn't work, check any fact that can be checked,
+  then give a verdict. Don't soften the case against. Use it unprompted on big calls (a design
+  pillar, an architecture choice, a name) before recommending. _Why: from a briefing in a Resident
+  Evil novel where the chief has each officer share a theory and then disprove it; it keeps us
+  objective._
 
 ### Several agents at once, with the owner away
 
