@@ -18,6 +18,8 @@ rules the code follows. Design, decisions, history and progress live in **Notion
   - [Owner's checklist](notion-url): everything waiting on the owner (playtests, PRs to try,
     design calls). They tick items and note answers under them; read it at the start of a
     session, add new asks there, and move answered ones to its archive
+  - **Action items** (Notion, My schedule): Brandon's one to-do list for real-world jobs only he
+    can do, nagged hourly until done. See "Real-world asks" below
   - **QC Failed → Testing playbook** (Notion): testing and CI lessons for every QC Failed game;
     add new ones there
 - Shared code lives in [qc-kit](https://github.com/BDubDesigns/qc-kit) (`@qcfailed/kit`, pinned by
@@ -41,6 +43,13 @@ rules the code follows. Design, decisions, history and progress live in **Notion
   with an obvious right answer, docs. Anything that changes how the game plays or feels, adds a
   mechanic or a design decision, or changes balance waits for the owner. When unsure, wait. Every
   merged simple change still goes on the owner's checklist so they can look at it later.
+- **Real-world asks go on Brandon's Action items.** When you need Brandon to do something himself
+  outside the code (make an account, add a key or secret, pay for something, change a setting in a
+  dashboard like Cloudflare, Coolify or the Play Console), add it with the `add-action-item` skill
+  and end your reply with `Added to your schedule: <item>, due <date>`. If you can't reach Notion,
+  end with `Not added to your schedule: <item> (<why>)` instead, so he still sees it. A Stop hook
+  (`.claude/settings.json`) checks every reply for one of those lines and sends you back if it's
+  missing. Playtests, PRs to try and design calls still go on the Owner's checklist.
 - **Keep small fixes lean.** One screenshot of the changed screen at one size (360×640 unless the
   bug is size-specific), and locally only the specs that touch it; CI runs the rest. Full
   screenshot passes are for new screens, layout changes and feel or design work.
