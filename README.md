@@ -11,12 +11,16 @@ What's in it (a demo, not a game: a lit cube that spins):
   bad data fails loudly.
 - **`src/core`**: the rules, renderer-free (ESLint enforces it), with a seeded RNG for replays.
 - **`src/view`**: a minimal three.js scene sized from the data, pixel ratio capped for cheap phones.
+- **Playtest log**: kept on the phone, with JavaScript errors and the frame rate in it. A pattern of
+  corner taps (`logs.gesture` in `src/data/logs.ts`) opens a menu that sends it to
+  `functions/api/logs.ts`, a Cloudflare Pages Function, and shows a code to read it by. The code is
+  [qc-kit](https://github.com/BDubDesigns/qc-kit)'s.
 - **Tests**: Vitest unit tests, and a Playwright spec on a Pixel 7 viewport that waits for the
   page's `data-view="ready"` hook.
 - **CI** (GitHub Actions): typecheck, lint, format, unit tests, build, and e2e split across
   machines by measured time with [qc-kit](https://github.com/BDubDesigns/qc-kit)'s `e2e-shards`,
-  on as many machines as the tests need (about 4 minutes each, at most 8). Branch protection
-  requires `check` and `e2e-passed`.
+  on as many machines as the tests need (about 4 minutes each, at most 8). Nothing is
+  protected in a new repo: `AGENTS.md` says when to require `check` and `e2e-passed` on `main`.
 - **`AGENTS.md`**: how we work and the rules the code follows, for agents and people alike.
 
 ## Use this template
@@ -29,15 +33,17 @@ What's in it (a demo, not a game: a lit cube that spins):
    npm ci          # Node version in .node-version
    ```
 
-2. Rename the package: `name` in `package.json` (then `npm install` to update
-   `package-lock.json`), and the `<title>` in `index.html`.
+2. Rename it: `name` in `package.json` (then `npm install` to update `package-lock.json`), the
+   `<title>` in `index.html`, and `dbName` and `filePrefix` in `src/data/logs.ts`.
 3. Set up Cloudflare Pages: Workers & Pages → Create → Pages → connect the GitHub repo. Build
    command `npm run build`, output directory `dist`, Node version from `.node-version` (the build
    image reads it; if not, set the `NODE_VERSION` environment variable to the same). Every branch
-   then gets a preview at `https://<branch>.<project>.pages.dev`.
+   then gets a preview at `https://<branch>.<project>.pages.dev`. For Send logs to work, bind a KV
+   namespace as `LOGS` on the project, for preview and production both.
 4. Check it all runs:
 
    ```bash
+   npx playwright install chromium   # once per machine, and after a Playwright update
    npm run typecheck && npm run lint && npm run format:check && npm test && npm run build
    npm run test:e2e
    ```

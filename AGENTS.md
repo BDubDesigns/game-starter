@@ -228,6 +228,7 @@ src/
   core/       rules and game state, seeded RNG; no rendering
   view/       three.js: draws the state
   main.ts     loads the data, runs the frame loop
+functions/    Cloudflare Pages Functions (api/logs.ts takes the playtest logs)
 tests/        Vitest unit tests      e2e/   Playwright tests
 tools/        asset build scripts, one folder per area (add when needed)
 ```
