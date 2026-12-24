@@ -29,6 +29,8 @@ checklist (AGENTS.md). Don't add anything you can do yourself.
   - **Name** (title): the job as a short instruction, e.g. "Add the LOGS KV binding to the
     Warchest Pages project"
   - **Due** (date): the real deadline if there is one; otherwise two days from today
+  - **Kind** (select): "Do" for almost everything. "Approve" if he only has to say yes, "Decide"
+    if he has to choose, "Review" if he has to check something
   - **Project** (select): use an existing option only if it matches (White Poppy, H2H, Unicorn
     Ranch, Kids games, Cozy Lathe). Otherwise leave it empty and start the Name with the
     project in brackets, e.g. "[Warchest] …". Don't create new options.
@@ -40,7 +42,7 @@ checklist (AGENTS.md). Don't add anything you can do yourself.
    If an open row already means the same job (even worded differently), don't add a second
    one. If you have something new for it (a link, an earlier deadline), add it to that row's
    page instead.
-2. **Add the row** with the Notion tools: Name, Due and Project as above. In the page body
+2. **Add the row** with the Notion tools: Name, Due, Kind and Project as above. In the page body
    write one or two lines on why it's needed, which repo or PR it's for, and a link straight
    to where Brandon does it (the dashboard page, the PR, the sign-up page).
 3. **Check it landed**: fetch the new page and make sure the Name and Due are right.
