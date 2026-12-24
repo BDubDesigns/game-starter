@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "You check one thing at the end of a Claude Code turn. Hook input JSON: $ARGUMENTS\n\nRead last_assistant_message. Does it ask Brandon to do a job himself outside the code that work waits on or that has a date: make an account or sign up, add a key, token or secret, pay for or buy something, or change a setting in a dashboard (Cloudflare, Coolify, the Play Console, GitHub settings)?\nPlaytests, PRs to try, design questions and optional suggestions do not count.\n\n- If it does not ask for such a job: respond {\"ok\": true}.\n- If it does, and it has a line starting with \"Added to your schedule:\" or \"Not added to your schedule:\" for it: respond {\"ok\": true}.\n- Otherwise respond {\"ok\": false, \"reason\": \"You asked Brandon to do something outside the code. Add it with the add-action-item skill and end your reply with \\\"Added to your schedule: <item>, due <date>\\\". If you cannot reach Notion, end with \\\"Not added to your schedule: <item> (<why>)\\\" instead.\"}\n\nRespond with JSON only.",
+            "timeout": 30,
+            "statusMessage": "Checking for jobs to add to your schedule"
+          }
+        ]
+      }
+    ]
+  }
+}
