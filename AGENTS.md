@@ -169,6 +169,14 @@ test must pass both ways, so write them for both:
 - A test hook (`data-*`) changes the frame its state does, never only when some text redraws. The
   page sets `data-view="ready"` on `<body>` after its first frame.
 
+**CI is free while the repo is public.** GitHub doesn't charge public repos for its standard runners
+(`ubuntu-latest`), so splitting the tests across machines costs nothing. Larger runners are billed
+even here. Never attach your own computer or server as a runner to a public repo: a
+stranger's pull request could run code on it. If a game ever goes private, every job is billed by
+the started minute, so first cut the machine count (`max` in `ci.yml`) and skip the checks on main
+that the pull request already passed on the same files; keep `record-timings` running, since the
+next run's split comes from it.
+
 **One browser-test run at a time per machine.** Several agents or worktrees often share one laptop,
 and two Playwright runs at once each build the game and launch a GPU browser, which starves both
 (timeouts that look like flakes). Wrap every e2e run in a lock and give it its own port, e.g.
