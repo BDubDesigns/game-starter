@@ -21,6 +21,8 @@ What's in it (a demo, not a game: a lit cube that spins):
   machines by measured time with [qc-kit](https://github.com/BDubDesigns/qc-kit)'s `e2e-shards`,
   on as many machines as the tests need (about 4 minutes each, at most 8). Nothing is
   protected in a new repo: `AGENTS.md` says when to require `check` and `e2e-passed` on `main`.
+- **Deploys from CI**, once a game turns them on: when every check passes, CI uploads the build to
+  Cloudflare Pages itself, so Cloudflare runs no builds and its free 500 a month aren't spent.
 - **`AGENTS.md`**: how we work and the rules the code follows, for agents and people alike.
 
 ## Use this template
@@ -35,11 +37,31 @@ What's in it (a demo, not a game: a lit cube that spins):
 
 2. Rename it: `name` in `package.json` (then `npm install` to update `package-lock.json`), the
    `<title>` in `index.html`, and `dbName` and `filePrefix` in `src/data/logs.ts`.
-3. Set up Cloudflare Pages: Workers & Pages → Create → Pages → connect the GitHub repo. Build
-   command `npm run build`, output directory `dist`, Node version from `.node-version` (the build
-   image reads it; if not, set the `NODE_VERSION` environment variable to the same). Every branch
-   then gets a preview at `https://<branch>.<project>.pages.dev`. For Send logs to work, bind a KV
-   namespace as `LOGS` on the project, for preview and production both.
+3. Turn on deploys (the owner does this: it needs their Cloudflare account). GitHub builds and
+   tests, then uploads the result to Cloudflare Pages: `main` goes to production, and each pull
+   request gets a preview, linked in a comment on it.
+
+   ```bash
+   npx wrangler login
+   npx wrangler pages project create NAME --production-branch main
+   gh secret set CLOUDFLARE_ACCOUNT_ID    # each asks for its value: paste it there
+   gh secret set CLOUDFLARE_API_TOKEN     # permission: Account, Cloudflare Pages, Edit
+   gh variable set CLOUDFLARE_PAGES_PROJECT --body NAME    # the switch: set it last
+   ```
+
+   Until that variable is set, CI only checks and the `deploy` job is skipped. Never put the token
+   in a file, a chat or a note. A project made this way can't be connected to Git later (make a new
+   project for that). For Send logs to work, bind a KV namespace as `LOGS` on the project, for
+   preview and production both.
+
+   **Already connected to Git?** Keep the project. In its Settings → Build → Branch control, turn
+   off automatic production deployments and set preview branches to None, or every push is deployed
+   twice. Then set the two secrets and the variable as above.
+
+   **Rather let Cloudflare build?** Leave the variable unset and connect the repo in Workers &
+   Pages: build command `npm run build`, output directory `dist`, Node version from
+   `.node-version`. Every push then counts toward the 500 builds.
+
 4. Check it all runs:
 
    ```bash
@@ -56,7 +78,8 @@ What's in it (a demo, not a game: a lit cube that spins):
       milestone, the owner's checklist, Idea Inbox, Open Questions).
 - [ ] `AGENTS.md`: replace every `<placeholder>` link with those pages, and the game's name.
 - [ ] `README.md`: replace this file with the game's own.
-- [ ] Cloudflare Pages: the production URL and preview URL pattern, in `AGENTS.md`.
+- [ ] Cloudflare Pages: the production URL and preview URL pattern, and who builds (CI or
+      Cloudflare), in `AGENTS.md`.
 - [ ] If it uses assets: a `CREDITS.md` next to them, and the source packs' folder outside the
       repo.
 
