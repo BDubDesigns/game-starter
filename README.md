@@ -22,6 +22,9 @@ What's in it (a demo, not a game: a lit cube that spins):
   on as many machines as the tests need (about 4 minutes each, at most 8). Nothing is
   protected in a new repo: `AGENTS.md` says when to require `check` and `e2e-passed` on `main`.
 - **`AGENTS.md`**: how we work and the rules the code follows, for agents and people alike.
+- **Brandon's list**: a Claude Code Stop hook and a skill (`.claude/`) and a push reminder
+  (`.husky/pre-push`) that put every playtest, PR, decision and outside job that waits on him on his
+  Action items in Notion. `tests/setup.test.ts` fails if a new game loses any of them.
 
 ## Use this template
 
@@ -32,6 +35,11 @@ What's in it (a demo, not a game: a lit cube that spins):
    cd NAME
    npm ci          # Node version in .node-version
    ```
+
+   **Already have a prototype? Still start here, then copy the prototype's code into the new repo**,
+   never the starter's files into the prototype. The hidden folders (`.claude`, `.github`, `.husky`,
+   `.vscode`) get left behind when files are copied by hand. _Why: that's how Snow Day lost the hook
+   that puts playtests on Brandon's list (Dec 2026)._
 
 2. Rename it: `name` in `package.json` (then `npm install` to update `package-lock.json`), the
    `<title>` in `index.html`, and `dbName` and `filePrefix` in `src/data/logs.ts`.
@@ -54,6 +62,7 @@ What's in it (a demo, not a game: a lit cube that spins):
 
 - [ ] Notion: make the game's pages (design, Progress & Current State, Build Plan with a page per
       milestone, the owner's checklist, Idea Inbox, Open Questions).
+- [ ] Notion's Action items: add the game as an option under Project.
 - [ ] `AGENTS.md`: replace every `<placeholder>` link with those pages, and the game's name.
 - [ ] `README.md`: replace this file with the game's own.
 - [ ] Cloudflare Pages: the production URL and preview URL pattern, in `AGENTS.md`.
