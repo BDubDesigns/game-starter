@@ -1,4 +1,5 @@
 import { gestureProblems } from '@qcfailed/kit/debug-menu/gesture';
+import { tuningProblems } from '@qcfailed/kit/tuning';
 import { z } from 'zod';
 import { gameDataShape, type GameData } from './schema';
 
@@ -22,6 +23,8 @@ function checkConsistency(data: GameData, ctx: z.RefinementCtx): void {
   }
   // The grown-ups' menu: a corner pattern a child won't hit by accident.
   for (const problem of gestureProblems(data.logs.gesture)) issue(['logs', 'gesture'], problem);
+  // Live tuning: every dial turns a number that's there, and starts inside its own range.
+  for (const problem of tuningProblems(data, data.tuning)) issue(['tuning', 'groups'], problem);
 }
 
 const gameDataSchema = gameDataShape.superRefine(checkConsistency);

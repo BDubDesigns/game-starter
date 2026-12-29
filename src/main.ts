@@ -2,6 +2,7 @@ import { mountDebugMenu } from '@qcfailed/kit/debug-menu';
 import { buildLabel } from '@qcfailed/kit/logs';
 import { startLogger } from '@qcfailed/kit/logs/browser';
 import { FrameRecorder } from '@qcfailed/kit/perf';
+import { mountTuning } from '@qcfailed/kit/tuning/browser';
 import { newGame, step } from './core/state';
 import { loadGameData } from './data';
 import { DemoView } from './view/scene';
@@ -24,13 +25,52 @@ const logger = await startLogger({
 });
 // The frame rate, per screen, in the log.
 const recorder = new FrameRecorder(logger, data.logs.recorder);
-mountDebugMenu({
+
+// Live tuning (qc-kit): numbers changed while it's played, by a slider or from away by the device's
+// code (src/data/tuning.ts lists them). Off until it's switched on, in the menu below or, once the game
+// has a Settings screen, with a switch there: `tuning.on = true`.
+const tuning = mountTuning({
+  root: document.body,
+  data,
+  rules: data.tuning,
+  logger,
+  storageKey: data.tuning.storageKey,
+  send: async () => {
+    const sent = await menu.send();
+    return sent.ok ? `Sent. The log's code is ${sent.code}` : `Couldn't send: ${sent.error}`;
+  },
+});
+
+const menu = mountDebugMenu({
   root: document.body,
   logger,
   build,
   upload: data.logs.upload,
   filePrefix: data.logs.filePrefix,
   gesture: data.logs.gesture,
+  sections: [
+    {
+      title: 'Live tuning',
+      note: `Changes the game while it runs, on this device only. Its code is ${tuning.name}.`,
+      items: [
+        {
+          label: 'Switch on or off',
+          run: (say) => {
+            tuning.on = !tuning.on;
+            say(tuning.on ? `Live tuning is on. The code is ${tuning.name}` : 'Live tuning is off');
+          },
+        },
+        {
+          label: 'Open the sliders',
+          run: () => {
+            tuning.on = true;
+            menu.close();
+            tuning.open();
+          },
+        },
+      ],
+    },
+  ],
   beforeExport: () => {
     recorder.flush();
   },
