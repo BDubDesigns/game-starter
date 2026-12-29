@@ -15,6 +15,10 @@ What's in it (a demo, not a game: a lit cube that spins):
   corner taps (`logs.gesture` in `src/data/logs.ts`) opens a menu that sends it to
   `functions/api/logs.ts`, a Cloudflare Pages Function, and shows a code to read it by. The code is
   [qc-kit](https://github.com/BDubDesigns/qc-kit)'s.
+- **Live tuning**: change the game's numbers while it's being played, with sliders or from away by the
+  device's short code (`src/data/tuning.ts` lists them, [qc-kit](https://github.com/BDubDesigns/qc-kit#tuning)
+  does the rest). It's off until somebody switches it on in the grown-ups' menu, and the sliders need
+  nothing set up.
 - **Tests**: Vitest unit tests, and a Playwright spec on a Pixel 7 viewport that waits for the
   page's `data-view="ready"` hook.
 - **CI** (GitHub Actions): typecheck, lint, format, unit tests, build, and e2e split across
@@ -44,7 +48,8 @@ What's in it (a demo, not a game: a lit cube that spins):
    that puts playtests on Brandon's list (Dec 2026)._
 
 2. Rename it: `name` in `package.json` (then `npm install` to update `package-lock.json`), the
-   `<title>` in `index.html`, and `dbName` and `filePrefix` in `src/data/logs.ts`.
+   `<title>` in `index.html`, `dbName` and `filePrefix` in `src/data/logs.ts`, and `game` and
+   `storageKey` in `src/data/tuning.ts`.
 3. Turn on deploys (the owner does this: it needs their Cloudflare account). GitHub builds and
    tests, then uploads the result to Cloudflare Pages: `main` goes to production, and each pull
    request gets a preview, linked in a comment on it.
@@ -62,6 +67,10 @@ What's in it (a demo, not a game: a lit cube that spins):
    project for that). For Send logs to work, bind a KV namespace as `LOGS` on the project, for
    preview and production both.
 
+   Changing the numbers from away needs a database too, and **the owner says yes to that first, for each
+   game**. Leave it out until then: the sliders still work. qc-kit's README, [Setting it up for a
+   game](https://github.com/BDubDesigns/qc-kit#setting-it-up-for-a-game), has the steps.
+
    **Already connected to Git?** Keep the project. In its Settings → Build → Branch control, turn
    off automatic production deployments and set preview branches to None, or every push is deployed
    twice. Then set the two secrets and the variable as above.
@@ -78,7 +87,8 @@ What's in it (a demo, not a game: a lit cube that spins):
    npm run test:e2e
    ```
 
-5. Replace the demo (`src/data/demo.ts`, `src/core/state.ts`, `src/view/scene.ts`) with the game.
+5. Replace the demo (`src/data/demo.ts`, `src/core/state.ts`, `src/view/scene.ts`) with the game, and
+   the demo's dial in `src/data/tuning.ts` with the numbers you'll want to feel out.
 
 ## Fill in
 

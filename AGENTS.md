@@ -145,6 +145,13 @@ The owner often starts and steers work from a phone, away from the laptop the ag
   bind a KV namespace as `LOGS` on the Pages project (preview and production; the owner or lead
   does it). Tests mock `**/api/logs` with `page.route`, so they never upload. The recipe is qc-kit's
   AGENTS.md, "Adding logs to a game".
+- **Tune by feel, live.** Numbers the owner judges by feel (speeds, grips, timings, camera) get a dial in
+  `src/data/tuning.ts`, and the code reads them from the data every frame, never a copy made at the
+  start. Then they're changed while the game's being played, with sliders or from away by the device's
+  code (qc-kit's `tuning`; its README says how to send a change). It's off until it's switched on in the
+  grown-ups' menu; give it a switch in the game's Settings once there is one. Change one or two at a
+  time, then put what the owner likes in the data, in a PR. Changes from away need a D1 database bound
+  as `TUNING`: never make or bind one without the owner's yes. Tests mock `**/api/tuning`.
 - **Cheap phones count.** Every 3D screen must run on a budget phone (Galaxy A15 class): cap the
   pixel ratio, and when the game grows a graphics tier, tiers change only what's drawn, never the
   rules, so a round plays the same on every phone.
@@ -252,7 +259,8 @@ src/
   core/       rules and game state, seeded RNG; no rendering
   view/       three.js: draws the state
   main.ts     loads the data, runs the frame loop
-functions/    Cloudflare Pages Functions (api/logs.ts takes the playtest logs)
+functions/    Cloudflare Pages Functions (api/logs.ts takes the playtest logs, api/tuning.ts hands over
+              live tuning's changes)
 tests/        Vitest unit tests      e2e/   Playwright tests
 tools/        asset build scripts, one folder per area (add when needed)
 ```

@@ -23,7 +23,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.65.1",
-    "@qcfailed/kit": "github:BDubDesigns/qc-kit#v0.4.0",
+    "@qcfailed/kit": "github:BDubDesigns/qc-kit#ae9f02f30cead6ee3b61ff0b9999fc30e8782a94",
     "@types/node": "26.6.6",
     "@types/three": "0.187.0",
     "eslint": "10.15.0",

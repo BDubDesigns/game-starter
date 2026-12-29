@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { logsSchema } from './logs';
+import { tuningSchema } from './tuning';
 
 const positive = z.number().positive();
 /** A colour as a 0xRRGGBB number. */
@@ -35,6 +36,8 @@ export const gameDataShape = z.object({
   timing: timingSchema,
   /** The playtest log and the grown-ups' menu (src/data/logs.ts). */
   logs: logsSchema,
+  /** The numbers that can be changed while it's played (src/data/tuning.ts). */
+  tuning: tuningSchema,
 });
 
 /** The data as written in src/data (before validation). */
